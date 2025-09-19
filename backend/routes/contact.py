@@ -3,8 +3,8 @@ from motor.motor_asyncio import AsyncIOMotorDatabase
 from typing import List
 from bson import ObjectId
 
-from ..models.contact import Contact, ContactCreate, ContactResponse
-from ..database import get_database
+from models.contact import Contact, ContactCreate, ContactResponse
+from database import get_database
 
 router = APIRouter()
 
