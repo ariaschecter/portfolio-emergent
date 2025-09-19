@@ -3,8 +3,8 @@ from motor.motor_asyncio import AsyncIOMotorDatabase
 from typing import List
 from bson import ObjectId
 
-from ..models.experience import Experience, ExperienceCreate, ExperienceUpdate
-from ..database import get_database
+from models.experience import Experience, ExperienceCreate, ExperienceUpdate
+from database import get_database
 
 router = APIRouter()
 
