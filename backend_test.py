@@ -144,8 +144,8 @@ class APITester:
         # 2. Profile Management Tests
         print_header("2. Profile Management Tests")
         
-        # Get profile (might return 404 if no profile exists)
-        profile_response = self.test_endpoint('GET', '/profile', expected_status=None, description="Get profile data")
+        # Get profile (might return 404 if no profile exists, or 200 if profile exists)
+        profile_response = self.test_endpoint('GET', '/profile', expected_status=200, description="Get profile data")
         
         if profile_response:
             # Validate profile structure
