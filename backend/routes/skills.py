@@ -3,8 +3,8 @@ from motor.motor_asyncio import AsyncIOMotorDatabase
 from typing import List, Dict
 from bson import ObjectId
 
-from ..models.skill import Skill, SkillCreate, SkillUpdate, SkillCategory
-from ..database import get_database
+from models.skill import Skill, SkillCreate, SkillUpdate, SkillCategory
+from database import get_database
 
 router = APIRouter()
 
