@@ -5,28 +5,28 @@ import axios from "axios";
 import Header from './components/Header';
 import Footer from './components/Footer';
 import BackToTop from './components/BackToTop';
-import Home from './pages/Home';
+import HomeIntegrated from './pages/HomeIntegrated';
 import Portfolio from './pages/Portfolio';
 import Awards from './pages/Awards';
 import Blog from './pages/Blog';
-import Contact from './pages/Contact';
+import ContactIntegrated from './pages/ContactIntegrated';
 import { Toaster } from './components/ui/toaster';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
 function App() {
-  const helloWorldApi = async () => {
+  const testBackendConnection = async () => {
     try {
       const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
+      console.log('✅ Backend connected:', response.data.message);
     } catch (e) {
-      console.error(e, `errored out requesting / api`);
+      console.error('❌ Backend connection failed:', e.message);
     }
   };
 
   useEffect(() => {
-    helloWorldApi();
+    testBackendConnection();
   }, []);
 
   return (
@@ -36,11 +36,11 @@ function App() {
           <Header />
           <main>
             <Routes>
-              <Route path="/" element={<Home />} />
+              <Route path="/" element={<HomeIntegrated />} />
               <Route path="/portfolio" element={<Portfolio />} />
               <Route path="/awards" element={<Awards />} />
               <Route path="/blog" element={<Blog />} />
-              <Route path="/contact" element={<Contact />} />
+              <Route path="/contact" element={<ContactIntegrated />} />
             </Routes>
           </main>
           <Footer />
