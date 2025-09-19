@@ -4,8 +4,8 @@ from typing import Optional
 import os
 from bson import ObjectId
 
-from ..models.profile import Profile, ProfileCreate, ProfileUpdate
-from ..database import get_database
+from models.profile import Profile, ProfileCreate, ProfileUpdate
+from database import get_database
 
 router = APIRouter()
 
