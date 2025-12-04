@@ -1,54 +1,38 @@
-import { useEffect } from "react";
-import "./App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
-import Header from './components/Header';
+import React, { useEffect } from 'react';
+import './App.css';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import Navbar from './components/Navbar';
 import Footer from './components/Footer';
-import BackToTop from './components/BackToTop';
-import HomeIntegrated from './pages/HomeIntegrated';
-import Portfolio from './pages/Portfolio';
-import Awards from './pages/Awards';
-import Blog from './pages/Blog';
-import ContactIntegrated from './pages/ContactIntegrated';
+import HomePage from './pages/HomePage';
+import ProjectsPage from './pages/ProjectsPage';
+import BlogPage from './pages/BlogPage';
+import AwardsPage from './pages/AwardsPage';
 import { Toaster } from './components/ui/toaster';
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
-
 function App() {
-  const testBackendConnection = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log('✅ Backend connected:', response.data.message);
-    } catch (e) {
-      console.error('❌ Backend connection failed:', e.message);
-    }
-  };
-
   useEffect(() => {
-    testBackendConnection();
+    // Enable smooth scrolling
+    document.documentElement.style.scrollBehavior = 'smooth';
+    
+    return () => {
+      document.documentElement.style.scrollBehavior = 'auto';
+    };
   }, []);
 
   return (
-    <div className="App">
-      <BrowserRouter>
-        <div className="min-h-screen bg-white dark:bg-gray-900 transition-colors">
-          <Header />
-          <main>
-            <Routes>
-              <Route path="/" element={<HomeIntegrated />} />
-              <Route path="/portfolio" element={<Portfolio />} />
-              <Route path="/awards" element={<Awards />} />
-              <Route path="/blog" element={<Blog />} />
-              <Route path="/contact" element={<ContactIntegrated />} />
-            </Routes>
-          </main>
-          <Footer />
-          <BackToTop />
-          <Toaster />
-        </div>
-      </BrowserRouter>
-    </div>
+    <BrowserRouter>
+      <div className="App">
+        <Navbar />
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/projects" element={<ProjectsPage />} />
+          <Route path="/blog" element={<BlogPage />} />
+          <Route path="/awards" element={<AwardsPage />} />
+        </Routes>
+        <Footer />
+        <Toaster />
+      </div>
+    </BrowserRouter>
   );
 }
 

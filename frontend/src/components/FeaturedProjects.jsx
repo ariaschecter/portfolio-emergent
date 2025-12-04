@@ -1,0 +1,150 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { ExternalLink, Github, ArrowRight } from 'lucide-react';
+import { projectsData } from '../mock';
+import { Link } from 'react-router-dom';
+
+const FeaturedProjects = () => {
+  const [isVisible, setIsVisible] = useState(false);
+  const sectionRef = useRef(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => {
+      if (sectionRef.current) {
+        observer.unobserve(sectionRef.current);
+      }
+    };
+  }, []);
+
+  // Show only first 3 projects as featured
+  const featuredProjects = projectsData.slice(0, 3);
+
+  return (
+    <section
+      ref={sectionRef}
+      className="py-24 bg-white"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Section Header */}
+        <div
+          className={`text-center mb-16 transition-all duration-1000 ${
+            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+          }`}
+        >
+          <h2 className="text-4xl sm:text-5xl font-bold text-slate-900 mb-4">
+            Featured <span className="text-cyan-500">Projects</span>
+          </h2>
+          <div className="w-24 h-1 bg-cyan-500 mx-auto rounded-full"></div>
+          <p className="mt-6 text-lg text-slate-600 max-w-2xl mx-auto">
+            Some of my recent work that I'm proud of
+          </p>
+        </div>
+
+        {/* Projects Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {featuredProjects.map((project, index) => (
+            <div
+              key={project.id}
+              className={`group bg-white rounded-xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 ${
+                isVisible
+                  ? 'opacity-100 translate-y-0'
+                  : 'opacity-0 translate-y-10'
+              }`}
+              style={{
+                transitionDelay: `${150 + index * 100}ms`
+              }}
+            >
+              {/* Project Image */}
+              <div className="relative overflow-hidden h-48">
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                
+                {/* Links Overlay */}
+                <div className="absolute bottom-4 right-4 flex gap-2 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-4 group-hover:translate-y-0">
+                  {project.link && (
+                    <a
+                      href={project.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="p-2 bg-white rounded-full shadow-lg hover:bg-cyan-500 hover:text-white transition-colors duration-200"
+                    >
+                      <ExternalLink className="w-5 h-5" />
+                    </a>
+                  )}
+                  {project.github && (
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="p-2 bg-white rounded-full shadow-lg hover:bg-cyan-500 hover:text-white transition-colors duration-200"
+                    >
+                      <Github className="w-5 h-5" />
+                    </a>
+                  )}
+                </div>
+              </div>
+
+              {/* Project Info */}
+              <div className="p-6">
+                <h3 className="text-xl font-bold text-slate-900 mb-2 group-hover:text-cyan-500 transition-colors duration-200">
+                  {project.title}
+                </h3>
+                <p className="text-sm text-cyan-600 font-semibold mb-3">
+                  {project.role}
+                </p>
+                <p className="text-slate-600 text-sm leading-relaxed mb-4">
+                  {project.description}
+                </p>
+
+                {/* Tech Stack Tags */}
+                <div className="flex flex-wrap gap-2">
+                  {project.stack.map((tech, techIndex) => (
+                    <span
+                      key={techIndex}
+                      className="px-3 py-1 text-xs font-medium bg-cyan-50 text-cyan-700 rounded-full"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* View All Button */}
+        <div
+          className={`text-center mt-12 transition-all duration-1000 delay-500 ${
+            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+          }`}
+        >
+          <Link
+            to="/projects"
+            className="inline-flex items-center gap-2 px-8 py-4 bg-slate-900 text-white font-semibold rounded-lg hover:bg-cyan-500 transform hover:scale-105 transition-all duration-200 shadow-lg hover:shadow-xl"
+          >
+            View All Projects
+            <ArrowRight className="w-5 h-5" />
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default FeaturedProjects;
